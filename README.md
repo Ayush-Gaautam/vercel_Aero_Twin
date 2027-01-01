@@ -25,7 +25,7 @@ Create a virtual environment and install the project dependencies:
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-ml.txt
 ```
 
 Verify PyTorch and DeepXDE with the PyTorch backend:
@@ -34,6 +34,18 @@ Verify PyTorch and DeepXDE with the PyTorch backend:
 $env:DDE_BACKEND = "pytorch"
 .\.venv\Scripts\python.exe -c "import torch, deepxde; print('PyTorch:', torch.__version__); print('DeepXDE:', deepxde.__version__); print('DeepXDE backend:', deepxde.backend.backend_name)"
 ```
+
+## Deploy on Vercel
+
+Import this GitHub repository as a Vercel project and keep the project root at
+the repository root. The FastAPI entrypoint is configured as
+`backend.main:app`; the Vercel build script installs the frontend dependencies
+and builds the Vite dashboard. FastAPI serves that build and the `/api/*`
+endpoints from the same deployment. No environment variables are required.
+
+`requirements.txt` contains only the API's runtime dependencies to keep the
+serverless function small. Use `requirements-ml.txt` for local training and
+tests, including the machine-learning and test dependencies.
 
 ## Project Roadmap (4-Week Plan)
 - **Week 1:** 2D/3D Heat Equation modeling (PyTorch) & React 3D blade mesh setup.

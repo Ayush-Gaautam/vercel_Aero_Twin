@@ -196,3 +196,11 @@ def get_experimental_preview():
     )
     with preview_path.open("r", encoding="utf-8") as preview_file:
         return json.load(preview_file)
+
+
+app.frontend(
+    "/",
+    directory=Path(__file__).resolve().parents[1] / "frontend" / "dist",
+    fallback="index.html",
+    check_dir=False,
+)
